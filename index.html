@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Mesajı: Özel Erişim</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .container {
+            text-align: center;
+            border: 1px solid #00ff41;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #00ff41;
+            background: rgba(0, 0, 0, 0.9);
+            max-width: 80%;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 3s linear infinite;
+            cursor: default;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 20px; }
+        p { font-size: 1rem; color: #fff; line-height: 1.6; }
+        
+        .highlight { color: #00ff41; font-weight: bold; }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00ff41;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>> TMXC_OS: BİRİNCİL ERİŞİM SAĞLANDI</h1>
+        <p>Sistemde bir hata ararken karşıma <span class="highlight">en güzel algoritma</span> çıktı.</p>
+        <p>Binlerce satır kodun içinde bile senin kadar <span class="highlight">estetik</span> bir satıra rastlamadım.</p>
+        <p>Bu bir sızma testi değil, sadece senin gibi <span class="highlight">özel birine</span> yazılımcı usulü küçük bir teşekkür...</p>
+        <button class="btn" onclick="startFlowers()">Sistemi Optimize Et</button>
+    </div>
+
+    <script>
+        function startFlowers() {
+            const symbols = ['🌸', '✨', '💻', '🌷', '🌹', '💠'];
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(flower);
+
+                setTimeout(() => {
+                    flower.remove();
+                }, 3000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
